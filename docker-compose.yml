@@ -1,0 +1,11 @@
+services:
+  nexis-status:
+    build: .
+    container_name: nexis-status
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+    volumes:
+      - ./data:/app/data

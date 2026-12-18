@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Nexis">
+  <meta name="generator" content="NexisStatus — Project by Nexis">
+  <title>Status</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="brand" href="/">
+        <img src="/logo.svg" width="30" height="30" alt="">
+        <span class="brand-name" id="site-title">Status</span>
+      </a>
+      <a class="btn ghost sm" href="/admin">Admin</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="page-title">Service Status</h1>
+      <p id="page-description"></p>
+    </section>
+
+    <div class="banner" id="banner">
+      <span class="dot" id="banner-dot"></span>
+      <strong id="banner-text">Checking services...</strong>
+      <span class="updated" id="banner-updated"></span>
+    </div>
+
+    <section class="monitors" id="monitors"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span class="credit">Powered by <a href="https://github.com/nexisdev-1/nexis-status" target="_blank" rel="noopener"><b>Nexis</b><b class="core">Status</b></a> · Project by Nexis</span>
+      <span id="footer-time" class="mono"></span>
+    </div>
+  </footer>
+
+  <div class="tooltip" id="tooltip"></div>
+  <script type="module" src="/status.js"></script>
+</body>
+</html>

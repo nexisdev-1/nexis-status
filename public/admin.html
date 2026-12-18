@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Nexis">
+  <meta name="robots" content="noindex">
+  <title>Admin · NexisStatus</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container wide">
+      <a class="brand" href="/">
+        <img src="/logo.svg" width="30" height="30" alt="">
+        <span class="brand-name"><span>Nexis</span><span style="color: var(--brand)">Status</span></span>
+      </a>
+      <div class="top-actions" id="top-actions" hidden>
+        <a class="btn ghost sm" href="/" target="_blank">View page</a>
+        <button class="btn ghost sm" id="logout">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container wide" id="app">
+    <section id="login-view" class="login" hidden>
+      <form class="card login-card" id="login-form">
+        <img src="/logo.svg" width="44" height="44" alt="">
+        <h1>Admin sign in</h1>
+        <p class="fg2" id="login-hint">Enter the admin password from your server configuration.</p>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" type="password" id="password" autocomplete="current-password" required>
+        </div>
+        <p class="error" id="login-error"></p>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="dashboard-view" hidden>
+      <div class="page-head">
+        <div>
+          <h1>Monitors</h1>
+          <p class="fg2" id="summary"></p>
+        </div>
+        <button class="btn primary" id="add-monitor">Add monitor</button>
+      </div>
+
+      <div class="card table-card">
+        <table>
+          <thead>
+            <tr><th>Monitor</th><th>Status</th><th class="hide-sm">Target</th><th class="hide-sm">Latency</th><th class="hide-sm">Uptime 24h</th><th></th></tr>
+          </thead>
+          <tbody id="monitor-rows"></tbody>
+        </table>
+        <div class="empty" id="no-monitors" hidden>No monitors yet. Add your first bot, game server or website.</div>
+      </div>
+
+      <div class="page-head section">
+        <div>
+          <h2>Settings</h2>
+          <p class="fg2">Page details and Discord alerts.</p>
+        </div>
+      </div>
+      <form class="card settings" id="settings-form">
+        <div class="grid-2">
+          <div class="field"><label for="s-title">Page title</label><input class="input" id="s-title" maxlength="80"></div>
+          <div class="field"><label for="s-description">Description</label><input class="input" id="s-description" maxlength="200"></div>
+        </div>
+        <div class="field">
+          <label for="s-webhook">Discord webhook URL</label>
+          <input class="input mono" id="s-webhook" placeholder="https://discord.com/api/webhooks/...">
+          <small>Down and recovery alerts are posted here. A service counts as down after 3 failed checks in a row.</small>
+        </div>
+        <div class="row-end">
+          <button class="btn" type="button" id="test-webhook">Send test</button>
+          <button class="btn primary" type="submit">Save settings</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="monitor-dialog" class="dialog">
+    <form method="dialog" class="dialog-body" id="monitor-form">
+      <div class="dialog-head">
+        <h3 id="dialog-title">Add monitor</h3>
+        <button class="btn ghost sm" value="cancel" formnovalidate>Close</button>
+      </div>
+      <div class="type-grid" id="type-grid"></div>
+      <div class="field"><label for="m-name">Name</label><input class="input" id="m-name" maxlength="80" required placeholder="Los Santos RP"></div>
+      <div class="field" id="target-field">
+        <label for="m-target" id="target-label">Target</label>
+        <input class="input mono" id="m-target" maxlength="500">
+        <small id="target-hint"></small>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="m-interval">Check every (seconds)</label><input class="input mono" type="number" id="m-interval" min="10" max="3600" value="60"></div>
+        <div class="field" id="timeout-field"><label for="m-timeout">Timeout (ms)</label><input class="input mono" type="number" id="m-timeout" min="1000" max="60000" value="10000"></div>
+      </div>
+      <div class="push-box" id="push-box" hidden>
+        <label>Heartbeat URL</label>
+        <code class="mono" id="push-url"></code>
+        <small>Send a GET or POST request to this URL from your bot at least once per interval. See the README for a discord.js and discord.py example.</small>
+      </div>
+      <div class="toggles">
+        <label class="toggle"><input type="checkbox" id="m-public" checked> Show on public page</label>
+        <label class="toggle"><input type="checkbox" id="m-paused"> Paused</label>
+      </div>
+      <p class="error" id="monitor-error"></p>
+      <div class="row-end">
+        <button class="btn danger" type="button" id="delete-monitor" hidden>Delete</button>
+        <span class="spacer"></span>
+        <button class="btn primary" type="submit" value="save" id="save-monitor">Save monitor</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+  <footer class="footer">
+    <div class="container wide"><span class="credit">NexisStatus · Project by Nexis</span></div>
+  </footer>
+  <script type="module" src="/admin.js"></script>
+</body>
+</html>
