@@ -480,3 +480,5 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
 [dir=rtl] #place{left:auto;right:18px;text-align:right}
 #found,#mapview .field,#mapview .bar{background:#121315}
 #find{background:#121315}
+#load[hidden]{display:none}
+#load .main{margin-top:20px}
