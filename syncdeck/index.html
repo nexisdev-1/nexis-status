@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SyncDeck | Build in 3D, play it in FiveM</title>
+<meta name="description" content="A 3D builder in your browser. Design buildings, maps and fades, walk through them, and download a ready resource for your FiveM server.">
+<link rel="canonical" href="https://syncdeck.space/">
+<meta name="theme-color" content="#0a0a0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SyncDeck">
+<meta property="og:url" content="https://syncdeck.space/">
+<meta property="og:title" content="SyncDeck">
+<meta property="og:description" content="Build in 3D in your browser. Play it in FiveM.">
+<meta property="og:image" content="https://syncdeck.space/kit/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/kit/icon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SyncDeck","url":"https://syncdeck.space/","applicationCategory":"DesignApplication","operatingSystem":"Web browser"}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="/kit/app.css?v=1">
+</head>
+<body class="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 64 64"><path d="M20 6h30a6 6 0 0 1 6 6v6H24a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h10v8H18A10 10 0 0 1 8 26v-8A12 12 0 0 1 20 6z" fill="currentColor"/><path d="M44 58H14a6 6 0 0 1-6-6v-6h32a4 4 0 0 0 4-4v-2a4 4 0 0 0-4-4H30v-8h16a10 10 0 0 1 10 10v8a12 12 0 0 1-12 12z" fill="currentColor" opacity=".52"/></symbol></svg>
+<canvas id="view" tabindex="0"></canvas>
+<div id="load" role="status"><svg aria-hidden="true"><use href="#mark"/></svg><i><b id="bar"></b></i><p id="load-text">SyncDeck</p></div>
+
+<main id="home" hidden>
+  <header><span class="logo"><svg aria-hidden="true"><use href="#mark"/></svg>SyncDeck</span><button class="flat" data-lang></button></header>
+  <div class="pitch">
+    <h1 data-he="בונים כאן. משחקים ב‑FiveM.">Build it here. Play it in FiveM.</h1>
+    <p data-he="סטודיו תלת מימד בדפדפן. מניחים קירות, גגות, כבישים ו-Fades, מטיילים בפנים, ומורידים resource מוכן לשרת.">A 3D studio in your browser. Place walls, roofs, roads and fades, walk inside, then download a resource for your server.</p>
+    <div class="go"><button class="main" id="start" data-he="להתחיל לבנות">Start building</button><button id="resume" hidden data-he="להמשיך מאיפה שעצרת">Continue your build</button></div>
+  </div>
+  <div class="starts"><h2 data-he="או להתחיל ממשהו מוכן">Or start from one of these</h2><div id="templates"></div></div>
+</main>
+
+<div id="studio" hidden>
+  <header class="bar">
+    <button class="logo" id="to-home"><svg aria-hidden="true"><use href="#mark"/></svg><span>SyncDeck</span></button>
+    <input id="name" maxlength="32" spellcheck="false">
+    <span class="gap"></span>
+    <button data-act="undo"></button><button data-act="redo"></button>
+    <button data-act="time"></button><button data-act="walk"></button><button data-act="menu"></button>
+    <button class="main" id="export"><span><span class="long" data-he="הורדה ל-">Export to </span>FiveM</span></button>
+  </header>
+  <div class="tools" id="tools" role="toolbar"></div>
+  <div class="level" id="level"><button data-act="up"></button><output id="floor"></output><button data-act="down"></button></div>
+  <aside id="info" hidden></aside>
+  <div class="deck"><div class="tabs" id="tabs" role="tablist"></div><div class="cards" id="cards"></div></div>
+  <div class="pop" id="time-pop" hidden><label><span data-he="שעה ביום">Time of day</span><output id="clock"></output><input type="range" id="hour" min="0" max="24" step="0.1"></label></div>
+  <div class="pop" id="menu-pop" hidden></div>
+</div>
+<div id="walk-ui" hidden><i class="aim"></i><p id="walk-help"></p><button id="walk-out"></button><div class="stick" id="stick"><b></b></div><button class="jump" id="jump"></button></div>
+<p id="toast" role="status"></p>
+<dialog id="ship" aria-labelledby="ship-title"><form method="dialog" id="ship-form"></form></dialog>
+<dialog id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2><p id="ask-text"></p><form method="dialog"><button value="no" id="ask-no"></button><button class="main" value="yes" id="ask-yes"></button></form></dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script src="/kit/app.js?v=1" type="module"></script>
+</body>
+</html>
