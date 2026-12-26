@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+:root{color-scheme:dark;--accent:#fff}
+*{box-sizing:border-box;margin:0}
+body{padding:4px 16px 18px;background:#151618;color:#fafafa;font:400 15px/1.5 system-ui,sans-serif}
+h2{font-size:1rem;margin:14px 0 6px}
+p{color:#c9ccd0;margin:6px 0 12px}
+label{display:grid;gap:4px;margin:10px 0;color:#c9ccd0;font-size:.92rem}
+input,select,textarea,button{font:inherit;color:#fafafa;min-height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:#0a0a0b;padding:7px 11px;width:100%}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent);min-height:28px;direction:ltr}
+input[type=checkbox]{width:20px;min-height:20px;accent-color:var(--accent)}
+button{background:#2a2c30;border:0;font-weight:600;cursor:pointer;margin-top:8px}
+button.main{background:var(--accent);color:#0a0a0b}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.error{color:#ff9c9c;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<script>
+(() => {
+  const wait = new Map(), on = new Map();
+  let id = 0;
+  const call = (name, ...args) => new Promise((ok, no) => { wait.set(++id, [ok, no]); parent.postMessage({ id, name, args }, "*"); });
+  const names = ["pieces", "finishes", "objects", "selection", "project", "site", "add", "update", "remove", "select", "toast", "focus", "ground", "store", "load", "copy", "download"];
+  const api = { on(event, fn) { if (!on.has(event)) on.set(event, []); on.get(event).push(fn); } };
+  for (const n of names) api[n] = (...a) => call(n, ...a);
+  api.text = (all) => all[api.lang] || all.en;
+  api.form = (fields, button, run) => {
+    const form = document.createElement("form"), make = {};
+    for (const [key, f] of Object.entries(fields)) {
+      const label = document.createElement("label"), out = document.createElement("output");
+      label.append(f.label, " ");
+      let input;
+      if (f.options) { input = document.createElement("select"); for (const [v, n] of f.options) input.add(new Option(n, v)); }
+      else { input = document.createElement("input"); input.type = f.type || "range"; for (const k of ["min", "max", "step"]) if (k in f) input[k] = f[k]; }
+      if (input.type === "checkbox") input.checked = !!f.value; else if ("value" in f) input.value = f.value;
+      if (input.type === "range") { const show = () => (out.textContent = input.value); input.addEventListener("input", show); show(); label.append(out); }
+      label.append(input); form.append(label); make[key] = input;
+    }
+    const go = document.createElement("button"); go.className = "main"; go.textContent = button; form.append(go);
+    form.addEventListener("submit", async (e) => { e.preventDefault(); const v = {}; for (const k in make) v[k] = make[k].type === "checkbox" ? make[k].checked : ["range", "number"].includes(make[k].type) ? +make[k].value : make[k].value; go.disabled = true; try { await run(v); } catch (x) { fail(x); } go.disabled = false; });
+    document.body.append(form);
+    return make;
+  };
+  const fail = (x) => { let p = document.querySelector(".error"); if (!p) { p = document.createElement("p"); p.className = "error"; document.body.append(p); } p.textContent = String(x?.message || x); };
+  addEventListener("error", (e) => fail(e.message));
+  addEventListener("unhandledrejection", (e) => fail(e.reason));
+  addEventListener("message", (e) => {
+    if (e.source !== parent) return;
+    const m = e.data;
+    if (m.boot) {
+      Object.assign(api, m.boot.info);
+      document.documentElement.lang = api.lang; document.documentElement.dir = api.rtl ? "rtl" : "ltr";
+      document.documentElement.style.setProperty("--accent", m.boot.accent);
+      window.syncdeck = Object.freeze(api);
+      const s = document.createElement("script"); s.textContent = "(async()=>{" + m.boot.code + "\n})().catch(e=>dispatchEvent(new ErrorEvent('error',{message:e.message})))"; document.body.append(s);
+    } else if (m.event) (on.get(m.event) || []).forEach((f) => f(m.data));
+    else if (wait.has(m.id)) { const [ok, no] = wait.get(m.id); wait.delete(m.id); m.error ? no(new Error(m.error)) : ok(m.value); }
+  });
+  parent.postMessage({ ready: true }, "*");
+})();
+</script>
+</body>
+</html>
