@@ -103,7 +103,7 @@ a{color:var(--white)}
 .cards button{flex:none;width:104px;height:112px;flex-direction:column;gap:0;padding:0 6px 8px;border-radius:14px;background:linear-gradient(160deg,#4a4d52,#1d1f22 75%);font-size:.8rem;font-weight:600;line-height:1.15;justify-content:flex-end;border:1px solid var(--line);transition:translate .14s}
 .cards button:hover{translate:0 -4px}
 .cards [aria-pressed=true]{border:2px solid var(--accent);translate:0 -6px}
-.cards i{flex:1;width:100%;background-image:url(/kit/thumbs.webp);background-repeat:no-repeat;background-size:calc(var(--t)*10) auto;--t:76px;width:var(--t);height:var(--t);flex:none;margin:auto}
+.cards i{flex:1;width:100%;background-image:url(/kit/thumbs.webp?v=2);background-repeat:no-repeat;background-size:calc(var(--t)*10) auto;--t:76px;width:var(--t);height:var(--t);flex:none;margin:auto}
 #info{top:82px;right:12px;width:268px;padding:16px;border-radius:18px;background:rgba(21,22,24,.95);display:grid;gap:14px;max-height:calc(100dvh - var(--deck) - 100px);overflow-y:auto}
 #info h2{font-size:1.02rem;font-stretch:108%}
 #info small{color:var(--ash);font-weight:500;font-size:.88rem}
@@ -121,6 +121,7 @@ a{color:var(--white)}
 #menu-pop button:hover{background:var(--steel)}
 .pop label{display:grid;grid-template-columns:1fr auto;gap:10px}
 .pop input{grid-column:1/-1;width:100%;accent-color:var(--accent);height:28px;direction:ltr}
+#sheet #toast{color:var(--ink);margin:0}
 #toast{position:fixed;z-index:80;left:50%;top:76px;translate:-50% 0;max-width:calc(100vw - 40px);padding:11px 20px;border-radius:99px;background:var(--white);color:var(--ink);font-weight:600;opacity:0;transition:opacity .18s;pointer-events:none;text-align:center}
 #toast.on{opacity:1}
 .sep{width:1px;height:24px;background:var(--line);margin-inline:3px}
@@ -199,6 +200,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
 .steps li::before{content:counter(n);position:absolute;inset-inline-start:0;top:0;width:30px;height:30px;border-radius:50%;display:grid;place-content:center;background:var(--accent);color:var(--ink);font-weight:700}
 .join{display:flex;gap:8px;margin-top:8px}
 .join .field{flex:1;min-width:0;direction:ltr}
+.cfg{flex:1;min-width:0;padding:12px 14px;border-radius:14px;font-size:.8rem}
 .join button{white-space:nowrap}
 .state{padding:12px 16px;border-radius:14px;background:#1e2023}
 #sheet .state.on{background:var(--accent);color:var(--ink);font-weight:600}
@@ -212,15 +214,35 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
 .cards .seek{flex:none;width:280px;align-self:center}
 .cards .note{align-self:center;color:var(--fog);font-size:.92rem;max-width:26ch;flex:none}
 #walk-ui{position:fixed;inset:0;z-index:30;pointer-events:none}
-#walk-ui button{position:absolute;pointer-events:auto;background:rgba(21,22,24,.88)}
+#walk-out{position:absolute}
+#walk-ui button{pointer-events:auto;background:rgba(21,22,24,.88)}
 #walk-out{top:max(12px,env(safe-area-inset-top));inset-inline-end:12px}
 .aim{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
-#walk-help{position:absolute;bottom:26px;left:50%;translate:-50% 0;padding:8px 18px;border-radius:99px;background:rgba(10,10,11,.7);white-space:nowrap}
+#walk-help{position:absolute;right:18px;top:72px;max-width:220px;padding:10px 14px;border-radius:14px;background:rgba(10,10,11,.6);font-size:.86rem}
 .stick{display:none;position:absolute;left:26px;bottom:44px;width:124px;height:124px;border-radius:50%;background:rgba(10,10,11,.42);border:1px solid rgba(255,255,255,.3);pointer-events:auto;touch-action:none}
 .stick b{position:absolute;left:36px;top:36px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.85)}
-.jump{display:none;right:30px;bottom:66px;width:72px;height:72px;border-radius:50%!important}
-.touch :is(.stick,.jump){display:flex}
-.touch #walk-help{display:none}
+.acts{display:none}
+#place{position:absolute;left:18px;top:max(14px,env(safe-area-inset-top));direction:ltr;font-size:.92rem;font-variant-numeric:tabular-nums;text-shadow:0 1px 4px #000,0 0 2px #000}
+#place b{display:block;font-size:1.12rem}
+.belt{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));translate:-50% 0;display:grid;justify-items:center;gap:6px}
+#held{font-weight:700;text-shadow:0 1px 4px #000,0 0 2px #000}
+#hot{display:flex;gap:6px}
+#walk-ui #hot button{position:relative;width:62px;height:62px;min-height:0;padding:0;border-radius:14px;border:2px solid transparent;background:linear-gradient(160deg,rgba(74,77,82,.86),rgba(24,26,28,.9));overflow:hidden}
+#walk-ui #hot [aria-pressed=true]{border-color:var(--accent)}
+#hot i{--t:54px;width:var(--t);height:var(--t);background:url(/kit/thumbs.webp?v=2) no-repeat;background-size:calc(var(--t)*10) auto}
+#hot b{position:absolute;left:6px;top:1px;font-size:.72rem;text-shadow:0 0 3px #000}
+#hot small{font-size:.6rem;overflow-wrap:anywhere}
+.choosing #studio>*:not(.deck){display:none!important}
+.choosing #walk-ui :is(.belt,.acts,.stick,#walk-help,.aim){visibility:hidden}
+.choosing .deck{z-index:40}
+.touch .stick{display:block}
+.touch .acts{display:grid;grid-template-columns:repeat(4,52px);gap:8px;position:absolute;right:14px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 84px);direction:rtl}
+.touch .acts button{width:52px;height:52px;padding:0;border-radius:50%}
+#walk-ui .acts .main{background:var(--accent)}
+.touch #walk-help,.touch #hot b{display:none}
+.touch .stick{left:18px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 88px);width:112px;height:112px}
+.touch .stick b{left:31px;top:31px}
+
 @media(max-width:1080px){.bar .pill{display:none}}
 @media(max-width:900px){#nav{flex-wrap:wrap;padding-bottom:16px}#nav nav{order:9;width:100%;margin:0;overflow-x:auto;scrollbar-width:none}#nav nav button{white-space:nowrap;padding-inline:13px;min-height:40px}.finder{top:calc(env(safe-area-inset-top) + 118px)}#templates{grid-template-columns:1fr 1fr}#home .split{grid-template-columns:minmax(0,1fr);gap:22px}#home .split pre{font-size:.78rem}}
 @media(max-width:760px){
@@ -253,6 +275,10 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
   .formats small{font-size:.86rem}
   #sheet-body{padding-inline:18px}#sheet header{padding-inline:18px 10px}
   .set input[type=range]{width:110px}
+  #walk-ui #hot button{width:41px;height:46px;border-radius:10px}
+  #hot{gap:4px}
+  #hot i{--t:38px}
+  .acts{scale:.94;transform-origin:right bottom}
   .item img,.item i{width:74px}
   .cards .seek{width:210px}
 }

@@ -1,0 +1,29 @@
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{height:100vh;overflow:hidden;font:500 15px/1.4 "Segoe UI",system-ui,sans-serif;color:#fafafa;user-select:none}
+#dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5)}
+#hud p{position:absolute;text-shadow:0 1px 3px #000,0 0 2px #000}
+#aim{left:50%;top:calc(50% + 14px);transform:translateX(-50%);font-size:13px;color:#d4d6d8}
+#now{left:50%;bottom:52px;transform:translateX(-50%);font-weight:700;font-size:18px}
+#keys{left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;font-size:14px}
+#menu{position:absolute;inset:auto 0 0;height:46vh;min-height:330px;display:flex;flex-direction:column;gap:12px;padding:16px 26px 22px;background:rgba(14,15,17,.95);border-radius:22px 22px 0 0}
+header{display:flex;align-items:center;gap:10px}
+header b{font-size:20px;font-weight:800;margin-inline-end:8px}
+input{flex:1;max-width:420px;height:42px;padding:0 16px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:#0a0a0b;color:inherit;font:inherit;outline:0}
+input:focus{border-color:#fff}
+button{height:42px;padding:0 16px;border:0;border-radius:12px;background:#2a2c30;color:inherit;font:inherit;font-weight:600;cursor:pointer}
+button:hover{background:#3a3d42}
+#leave{margin-inline-start:auto}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{height:36px;border-radius:99px}
+nav .on{background:#fafafa;color:#0a0a0b}
+#finishes{display:flex;gap:7px}
+#finishes button{width:44px;height:34px;padding:0;background-size:180%;border:2px solid transparent}
+#finishes .on{border-color:#fff;outline:2px solid #fff;outline-offset:1px}
+#grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:9px;align-content:start}
+#grid::-webkit-scrollbar{width:8px}
+#grid::-webkit-scrollbar-thumb{background:#4a4d52;border-radius:4px}
+#grid button{height:118px;padding:4px 6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:13px;line-height:1.15;background:linear-gradient(160deg,#4a4d52,#1d1f22 75%);overflow:hidden}
+#grid button:hover{outline:2px solid #fff}
+#grid .prop{height:46px;justify-content:center;font-size:12px;overflow-wrap:anywhere}
+#grid i{width:80px;height:80px;background:url(thumbs.webp) no-repeat;background-size:800px auto}
