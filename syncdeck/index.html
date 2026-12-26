@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SyncDeck | Free 3D map builder for FiveM</title>
-<meta name="description" content="Build on the real Los Santos in 3D, in your browser. Free tools for FiveM developers and map designers: resource export, live link, plugins and a toolbox.">
+<title>SyncDeck | 3D map builder and code editor for FiveM</title>
+<meta name="description" content="Build on the real Los Santos in 3D, in your browser. Free tools for FiveM developers and map designers: resource export, a code editor with every native, live link and plugins.">
 <link rel="canonical" href="https://syncdeck.space/">
 <meta name="theme-color" content="#08090a">
 <meta property="og:type" content="website">
@@ -12,13 +12,13 @@
 <meta property="og:url" content="https://syncdeck.space/">
 <meta property="og:title" content="SyncDeck, a free 3D map builder for FiveM">
 <meta property="og:description" content="Pick a real street in Los Santos and build on it in your browser.">
-<meta property="og:image" content="https://syncdeck.space/kit/share.jpg?v=4">
+<meta property="og:image" content="https://syncdeck.space/kit/share.jpg?v=5">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/kit/icon.svg" type="image/svg+xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SyncDeck","url":"https://syncdeck.space/","applicationCategory":"DesignApplication","operatingSystem":"Web browser","inLanguage":["en","he","ru","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Rubik:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="/kit/app.css?v=4">
+<link rel="stylesheet" href="/kit/app.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 64 64"><path d="M20 6h30a6 6 0 0 1 6 6v6H24a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h10v8H18A10 10 0 0 1 8 26v-8A12 12 0 0 1 20 6z" fill="currentColor"/><path d="M44 58H14a6 6 0 0 1-6-6v-6h32a4 4 0 0 0 4-4v-2a4 4 0 0 0-4-4H30v-8h16a10 10 0 0 1 10 10v8a12 12 0 0 1-12 12z" fill="currentColor" opacity=".52"/></symbol></svg>
@@ -27,7 +27,7 @@
 
 <header id="nav" hidden>
   <button class="logo" data-go="home"><svg aria-hidden="true"><use href="#mark"/></svg><span>SyncDeck</span></button>
-  <nav><button data-go="map" data-t="map"></button><button data-sheet="builds" data-t="builds"></button><button data-sheet="plugins" data-t="plugins"></button><button data-sheet="toolbox" data-t="toolbox"></button></nav>
+  <nav><button data-go="map" data-t="map" data-i="map"></button><button data-act="code" data-t="code" data-i="code"></button><button data-sheet="builds" data-t="builds" data-i="builds"></button><button data-sheet="plugins" data-t="plugins" data-i="plugins"></button><button data-sheet="toolbox" data-t="toolbox" data-i="toolbox"></button></nav>
   <span class="gap"></span>
   <button class="round" data-act="palette"></button><button class="round" data-act="settings"></button>
   <select id="lang"></select>
@@ -35,13 +35,15 @@
 
 <main id="home" hidden>
   <section class="hero">
-    <div><h1 data-t="hero"></h1><p data-t="heroText"></p><div class="go"><button class="main" id="start" data-t="start"></button><button id="play" data-t="play"></button><button data-go="map" data-t="pickPlace"></button><button id="resume" hidden></button></div></div>
+    <div><h1 data-t="hero"></h1><p data-t="heroText"></p><div class="go"><button class="main" id="start" data-t="start" data-i="builds"></button><button id="play" data-t="play" data-i="play"></button><button data-act="code" data-t="openCode" data-i="code"></button><button id="resume" hidden></button></div></div>
     <p id="where" aria-hidden="true"></p>
   </section>
-  <section class="side"><div><h2 data-t="s1"></h2><p id="s1t"></p><button data-go="map" data-t="openMap"></button></div></section>
+  <section class="side"><div><h2 data-t="s1"></h2><p id="s1t"></p><button data-go="map" data-t="openMap" data-i="map"></button></div></section>
+  <section><div><h2 data-t="s6"></h2><p data-t="s6t"></p><button class="main" data-sheet="original" data-t="openReal" data-i="folder"></button></div></section>
   <section class="wide"><div><h2 data-t="s2"></h2><p data-t="s2t"></p></div><div id="templates"></div></section>
-  <section><div><h2 data-t="s3"></h2><p data-t="s3t"></p><button data-sheet="live" data-t="openLive"></button></div></section>
-  <section class="split"><div><h2 data-t="s4"></h2><p data-t="s4t"></p><button data-sheet="plugins" data-t="openPlugins"></button></div><pre dir="ltr"><code>// @name Ring of trees
+  <section class="shot"><div><h2 data-t="s5"></h2><p data-t="s5t"></p><button class="main" data-act="code" data-t="openCode" data-i="code"></button></div><img src="/kit/shot-code.jpg?v=1" alt="" width="1280" height="800" loading="lazy"></section>
+  <section class="shot flip"><div><h2 data-t="s3"></h2><p data-t="s3t"></p><button data-sheet="live" data-t="openLive" data-i="live"></button></div><img src="/kit/shot-play.jpg?v=1" alt="" width="1280" height="800" loading="lazy"></section>
+  <section class="split"><div><h2 data-t="s4"></h2><p data-t="s4t"></p><button data-sheet="plugins" data-t="openPlugins" data-i="plugins"></button></div><pre dir="ltr"><code>// @name Ring of trees
 const c = await syncdeck.focus(), ring = [];
 
 for (let a = 0; a &lt; 360; a += 30) {
@@ -54,8 +56,17 @@ for (let a = 0; a &lt; 360; a += 30) {
   });
 }
 await syncdeck.add(ring);</code></pre></section>
-  <footer><p data-t="legal"></p><p><span data-t="credit"></span>: <a href="https://github.com/DurtyFree/gta-v-data-dumps" rel="noopener" target="_blank">gta-v-data-dumps</a>, <a href="https://github.com/DevBlocky/nearest-postal" rel="noopener" target="_blank">nearest-postal</a></p></footer>
+  <footer>
+    <div class="cols">
+      <div class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><span>SyncDeck</span></div>
+      <nav aria-labelledby="f1"><h2 id="f1" data-t="tools"></h2><button data-go="map" data-t="map"></button><button data-act="code" data-t="code"></button><button data-sheet="original" data-t="original"></button><button data-sheet="live" data-t="live"></button><button data-sheet="toolbox" data-t="toolbox"></button></nav>
+      <nav aria-labelledby="f2"><h2 id="f2" data-t="info"></h2><button data-sheet="legal:terms" data-t="terms"></button><button data-sheet="legal:privacy" data-t="privacy"></button><button data-sheet="legal:copyright" data-t="copyright"></button><button data-sheet="legal:statement" data-t="statement"></button><a href="https://discord.gg/be4pG2TXzb" rel="noopener" target="_blank">Discord</a></nav>
+    </div>
+    <p data-t="legal"></p><p>© 2026 SyncDeck</p>
+  </footer>
 </main>
+<button id="access" data-act="access" hidden></button>
+<div id="code" dir="ltr" hidden></div>
 
 <div id="mapview" hidden>
   <div id="labels" aria-hidden="true"></div>
@@ -71,7 +82,7 @@ await syncdeck.add(ring);</code></pre></section>
     <span class="gap"></span>
     <button data-act="undo"></button><button data-act="redo"></button><i class="sep"></i>
     <button data-act="palette"></button><button data-act="plugins"></button><button data-act="time"></button><button data-act="walk"></button><button data-act="menu"></button>
-    <button class="main" id="export" data-t="ship"></button>
+    <button class="main" id="export" data-t="ship" data-i="export"></button>
   </header>
   <div class="tools" id="tools" role="toolbar"></div>
   <div class="level" id="level"><button data-act="up"></button><output id="floor"></output><button data-act="down"></button></div>
@@ -82,6 +93,7 @@ await syncdeck.add(ring);</code></pre></section>
   <div class="pop" id="menu-pop" hidden></div>
 </div>
 <output id="ruler" hidden></output>
+<output id="real" hidden></output>
 <div id="walk-ui" hidden>
   <i class="aim"></i><p id="place"></p><p id="walk-help"></p><button id="walk-out"></button>
   <div class="belt"><p id="held"></p><div id="hot"></div></div>
@@ -94,6 +106,6 @@ await syncdeck.add(ring);</code></pre></section>
 <dialog id="palette"><input id="palette-in" type="text" autocomplete="off" spellcheck="false" dir="auto"><div id="palette-out" role="listbox"></div></dialog>
 <dialog id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2><p id="ask-text"></p><form method="dialog"><button value="no" id="ask-no"></button><button class="main" value="yes" id="ask-yes"></button></form></dialog>
 <input type="file" id="file" hidden>
-<script src="/kit/app.js?v=4" type="module"></script>
+<script src="/kit/app.js?v=5" type="module"></script>
 </body>
 </html>
