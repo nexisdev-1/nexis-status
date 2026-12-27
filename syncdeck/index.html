@@ -28,6 +28,7 @@
 <header id="nav" hidden>
   <button class="logo" data-go="home"><svg aria-hidden="true"><use href="#mark"/></svg><span>SyncDeck</span></button>
   <nav><button data-go="map" data-t="map" data-i="map"></button><button data-act="code" data-t="code" data-i="code"></button><button data-act="modeler" data-t="modeler" data-i="base"></button><button data-act="parts" data-t="parts" data-i="parts"></button><button data-sheet="samples" data-t="samples" data-i="samples"></button><button data-sheet="builds" data-t="builds" data-i="builds"></button><button data-sheet="plugins" data-t="plugins" data-i="plugins"></button><button data-sheet="toolbox" data-t="toolbox" data-i="toolbox"></button></nav>
+  <button class="dl-nav" data-scroll="get" data-t="navDownload" data-i="save"></button>
   <span class="gap"></span>
   <button class="round" data-act="palette"></button><button class="round" data-act="settings"></button>
   <select id="lang"></select>
@@ -44,6 +45,24 @@
   </section>
   <section class="lib"><div><h2 id="s8"></h2><p data-t="s8t"></p><button class="main" data-sheet="samples" data-t="openLibrary" data-i="samples"></button><button data-act="importModel" data-t="importModel" data-i="open"></button></div><div id="mosaic"></div></section>
   <section class="shot flip"><div><h2 data-t="s9"></h2><p data-t="s9t"></p><button class="main" data-act="modeler" data-t="openModeler" data-i="base"></button></div><img src="/kit/shot-model.jpg?v=1" alt="" width="1280" height="800" loading="lazy"></section>
+  <section class="get" id="get">
+    <div class="get-card">
+      <div class="get-ico"><svg aria-hidden="true"><use href="#mark"/></svg></div>
+      <div><h2 data-t="getTitle"></h2><p data-t="getText"></p>
+        <div class="go"><a class="get-main" id="get-btn" href="https://discord.gg/be4pG2TXzb" target="_blank" rel="noopener" data-t="getBtn"></a><button data-scroll="req" data-t="reqTitle" data-i="warn"></button></div>
+        <small class="get-beta" data-t="getBeta"></small>
+      </div>
+    </div>
+    <div class="get-feats">
+      <article><h3 data-t="dl1"></h3><p data-t="dl1t"></p></article>
+      <article><h3 data-t="dl2"></h3><p data-t="dl2t"></p></article>
+      <article><h3 data-t="dl3"></h3><p data-t="dl3t"></p></article>
+    </div>
+  </section>
+  <section class="made" id="made"><div class="made-head"><h2 data-t="made"></h2><p data-t="madeText"></p></div><div id="made-grid"></div></section>
+  <section class="req" id="req"><div class="req-head"><h2 data-t="reqTitle"></h2><p data-t="reqText"></p></div>
+    <div class="req-cards"><article><h3 data-t="reqMin"></h3><p data-t="reqMinT"></p></article><article class="rec"><h3 data-t="reqRec"></h3><p data-t="reqRecT"></p></article></div>
+  </section>
   <section class="side"><div><h2 data-t="s1"></h2><p id="s1t"></p><button data-go="map" data-t="openMap" data-i="map"></button></div></section>
   <section><div><h2 data-t="s6"></h2><p data-t="s6t"></p><button class="main" data-sheet="original" data-t="openReal" data-i="folder"></button><button data-sheet="base" data-t="openBase" data-i="base"></button></div></section>
   <section class="wide"><div><h2 data-t="s2"></h2><p data-t="s2t"></p></div><div id="templates"></div></section>
