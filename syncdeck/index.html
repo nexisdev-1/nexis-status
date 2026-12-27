@@ -18,7 +18,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SyncDeck","url":"https://syncdeck.space/","applicationCategory":"DesignApplication","operatingSystem":"Web browser","inLanguage":["en","he","ru","ar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Rubik:wght@400;500;700;800;900&display=swap">
-<link rel="stylesheet" href="/kit/app.css?v=9">
+<link rel="stylesheet" href="/kit/app.css?v=10">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 64 64"><path d="M20 6h30a6 6 0 0 1 6 6v6H24a4 4 0 0 0-4 4v2a4 4 0 0 0 4 4h10v8H18A10 10 0 0 1 8 26v-8A12 12 0 0 1 20 6z" fill="currentColor"/><path d="M44 58H14a6 6 0 0 1-6-6v-6h32a4 4 0 0 0 4-4v-2a4 4 0 0 0-4-4H30v-8h16a10 10 0 0 1 10 10v8a12 12 0 0 1-12 12z" fill="currentColor" opacity=".52"/></symbol></svg>
@@ -27,7 +27,7 @@
 
 <header id="nav" hidden>
   <button class="logo" data-go="home"><svg aria-hidden="true"><use href="#mark"/></svg><span>SyncDeck</span></button>
-  <nav><button data-go="map" data-t="map" data-i="map"></button><button data-act="code" data-t="code" data-i="code"></button><button data-act="parts" data-t="parts" data-i="parts"></button><button data-sheet="builds" data-t="builds" data-i="builds"></button><button data-sheet="plugins" data-t="plugins" data-i="plugins"></button><button data-sheet="toolbox" data-t="toolbox" data-i="toolbox"></button></nav>
+  <nav><button data-go="map" data-t="map" data-i="map"></button><button data-act="code" data-t="code" data-i="code"></button><button data-act="modeler" data-t="modeler" data-i="base"></button><button data-act="parts" data-t="parts" data-i="parts"></button><button data-sheet="samples" data-t="samples" data-i="samples"></button><button data-sheet="builds" data-t="builds" data-i="builds"></button><button data-sheet="plugins" data-t="plugins" data-i="plugins"></button><button data-sheet="toolbox" data-t="toolbox" data-i="toolbox"></button></nav>
   <span class="gap"></span>
   <button class="round" data-act="palette"></button><button class="round" data-act="settings"></button>
   <select id="lang"></select>
@@ -42,6 +42,8 @@
     <div class="bench-text"><h2 data-t="s7"></h2><p data-t="s7t"></p><div id="demo-knobs"></div><div class="go"><button class="main" id="demo-open" data-t="openParts" data-i="parts"></button><button data-sheet="samples" data-t="samples" data-i="samples"></button></div></div>
     <div class="bench-view"><canvas id="demo-view" aria-hidden="true"></canvas><pre id="demo-code" dir="ltr" aria-hidden="true"></pre><div id="demo-pick" role="group"></div></div>
   </section>
+  <section class="lib"><div><h2 id="s8"></h2><p data-t="s8t"></p><button class="main" data-sheet="samples" data-t="openLibrary" data-i="samples"></button><button data-act="importModel" data-t="importModel" data-i="open"></button></div><div id="mosaic"></div></section>
+  <section class="shot flip"><div><h2 data-t="s9"></h2><p data-t="s9t"></p><button class="main" data-act="modeler" data-t="openModeler" data-i="base"></button></div><img src="/kit/shot-model.jpg?v=1" alt="" width="1280" height="800" loading="lazy"></section>
   <section class="side"><div><h2 data-t="s1"></h2><p id="s1t"></p><button data-go="map" data-t="openMap" data-i="map"></button></div></section>
   <section><div><h2 data-t="s6"></h2><p data-t="s6t"></p><button class="main" data-sheet="original" data-t="openReal" data-i="folder"></button><button data-sheet="base" data-t="openBase" data-i="base"></button></div></section>
   <section class="wide"><div><h2 data-t="s2"></h2><p data-t="s2t"></p></div><div id="templates"></div></section>
@@ -63,7 +65,7 @@ await syncdeck.add(ring);</code></pre></section>
   <footer>
     <div class="cols">
       <div class="logo"><svg aria-hidden="true"><use href="#mark"/></svg><span>SyncDeck</span></div>
-      <nav aria-labelledby="f1"><h2 id="f1" data-t="tools"></h2><button data-go="map" data-t="map"></button><button data-act="code" data-t="code"></button><button data-act="parts" data-t="parts"></button><button data-sheet="base" data-t="base"></button><button data-sheet="original" data-t="original"></button><button data-sheet="live" data-t="live"></button><button data-sheet="toolbox" data-t="toolbox"></button></nav>
+      <nav aria-labelledby="f1"><h2 id="f1" data-t="tools"></h2><button data-go="map" data-t="map"></button><button data-act="code" data-t="code"></button><button data-act="modeler" data-t="modeler"></button><button data-act="parts" data-t="parts"></button><button data-sheet="samples" data-t="samples"></button><button data-sheet="base" data-t="base"></button><button data-sheet="original" data-t="original"></button><button data-sheet="live" data-t="live"></button><button data-sheet="toolbox" data-t="toolbox"></button></nav>
       <nav aria-labelledby="f2"><h2 id="f2" data-t="info"></h2><button data-sheet="legal:terms" data-t="terms"></button><button data-sheet="legal:privacy" data-t="privacy"></button><button data-sheet="legal:copyright" data-t="copyright"></button><button data-sheet="legal:statement" data-t="statement"></button><a href="https://discord.gg/be4pG2TXzb" rel="noopener" target="_blank">Discord</a></nav>
     </div>
     <p data-t="legal"></p><p>© 2026 SyncDeck</p>
@@ -73,6 +75,8 @@ await syncdeck.add(ring);</code></pre></section>
 <div id="code" dir="ltr" hidden></div>
 
 <div id="maker" data-tab="knobs" hidden></div>
+
+<div id="modeler" hidden></div>
 
 <div id="mapview" hidden>
   <div id="labels" aria-hidden="true"></div>
@@ -114,6 +118,6 @@ await syncdeck.add(ring);</code></pre></section>
 <dialog id="palette"><input id="palette-in" type="text" autocomplete="off" spellcheck="false" dir="auto"><div id="palette-out" role="listbox"></div></dialog>
 <dialog id="ask" aria-labelledby="ask-title"><h2 id="ask-title"></h2><p id="ask-text"></p><form method="dialog"><button value="no" id="ask-no"></button><button class="main" value="yes" id="ask-yes"></button></form></dialog>
 <input type="file" id="file" hidden>
-<script src="/kit/app.js?v=9" type="module"></script>
+<script src="/kit/app.js?v=10" type="module"></script>
 </body>
 </html>
