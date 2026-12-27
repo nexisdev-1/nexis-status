@@ -681,7 +681,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
 .set span>b{font-weight:600}
 .dl-nav{background:var(--accent);color:var(--ink);font-weight:700;min-height:40px;padding:6px 18px}
 .dl-nav:hover{background:color-mix(in srgb,var(--accent) 84%,#000)}
-body.in-app .dl-nav,body.in-app #get{display:none}
+body.in-app .dl-nav,body.in-app #get,body.in-app #home,body.in-app #made,body.in-app #req,body.in-app #to-home{display:none}
+body.in-app #nav .logo{pointer-events:none}
 
 #home .get{display:grid;gap:40px;background:var(--ink)!important;padding-top:120px}
 .get-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;max-width:none}
@@ -721,3 +722,4 @@ body.in-app .dl-nav,body.in-app #get{display:none}
 .get-main:hover{background:color-mix(in srgb,var(--accent) 84%,#000)}
 .contrast .get-ico,body:not(.contrast) .get-ico svg{fill:none;stroke:var(--white)}
 .get-ico svg{width:60px;height:60px;stroke:var(--white);stroke-width:1.6}
+.scan-prog{margin:8px 0 0;font-size:12px;color:var(--dim,#8b8f98);min-height:16px}
